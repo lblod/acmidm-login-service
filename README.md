@@ -130,7 +130,7 @@ The service stops at startup when a required OpenID setting is missing. Defaults
 | `SESSION_GRAPH` | No | URI | `http://mu.semte.ch/graphs/sessions` | Graph for sessions. |
 | `ORGANIZATION_TYPE` | No | URI | `http://data.vlaanderen.be/ns/besluit#Bestuurseenheid` | RDF class used to match a group. |
 | `GROUP_TYPE_LABEL` | No | String | `bestuurseenheden` | Strategy selector and group type in API responses. Allowed values are `bestuurseenheden` and `organizations`; use `organizations` for organization mode. |
-| `ENABLE_EMAIL_CLAIM` | No | Boolean | `false` | Enables storage of the `vo_email` claim only when set to `true`. |
+| `ENABLE_EMAIL_CLAIM` | No | Boolean | `false` | Enables storage of the `vo_email` claim only when set to `true`. The stored address follows ACM/IDM: a login with another address replaces it. |
 | `LOGS_GRAPH` | No | URI | `http://mu.semte.ch/graphs/public` | Graph for rejected-login log entries. |
 | `DEBUG_LOG_TOKENSETS` | No | String | — | Enables token-set and claim logging; any set value, including `false`, enables it. |
 | `LOG_SINK_URL` | No | URI | — | URL that receives token sets. |
@@ -168,7 +168,7 @@ The service stops at startup when a required OpenID setting is missing. Defaults
 | identifier | adms:identifier | adms:Identifier | Unique user identifier. |
 | firstName | foaf:firstName | string | User's first name, when supplied. |
 | familyName | foaf:familyName | string | User's last name, when supplied. |
-| email | foaf:email | string | User's email, when `ENABLE_EMAIL_CLAIM` is `true` and `vo_email` is supplied. |
+| email | foaf:email | string | User's email, when `ENABLE_EMAIL_CLAIM` is `true` and `vo_email` is supplied; the one of the latest login. |
 
 #### Identifier
 
